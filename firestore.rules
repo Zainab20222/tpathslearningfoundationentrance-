@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // CMS Settings document
+    match /cms_config/{document=**} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Public Testimonials collection
+    match /testimonials/{testimonialId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Public Past Questions collection
+    match /past_questions/{questionId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Default match for other collections
+    match /{document=**} {
+      allow read: if true;
+      allow write: if true;
+    }
+  }
+}
